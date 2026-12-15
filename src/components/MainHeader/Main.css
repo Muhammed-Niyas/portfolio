@@ -1,16 +1,16 @@
 /* ==============================
    IMPORTS & BASE STYLES
    ============================== */
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Sorts+Mill+Goudy&display=swap');
 
 body {
   font-family: 'Rubik', sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
-  color: #1f2937;
-  background-color: #fff;
-  transition: background-color 0.3s, color 0.3s;
+  color: #1c2528;
+  background-color: #faf8f2;
+  transition: background-color 0.3s ease, color 0.3s ease;
   margin: 0;
 }
 
@@ -20,230 +20,354 @@ body.dark-mode {
 }
 
 /* ==============================
-   HEADER
+   FLOATING GLASS PILL NAVBAR
    ============================== */
 .site-header {
-  width: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  padding: 0.0000000000000000001rem 2rem;
-  background: #fffaf6;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  padding: 1rem 1.5rem 0;
+  box-sizing: border-box;
   z-index: 1000;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  pointer-events: none;
+  transition: padding 0.3s ease;
 }
 
-body.dark-mode .site-header {
-  background: #1f1f1f;
+.site-header.scrolled {
+  padding-top: 0.75rem;
 }
 
-.header-inner {
+.header-pill {
+  pointer-events: auto;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.55rem 0.75rem 0.55rem 1.35rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
-  margin: 0 auto;
+  gap: 1.5rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 246, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(28, 37, 40, 0.08);
+  box-shadow: 0 8px 30px rgba(28, 37, 40, 0.06);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.scrolled .header-pill {
+  background: rgba(255, 250, 246, 0.92);
+  box-shadow: 0 12px 36px rgba(28, 37, 40, 0.1);
+}
+
+body.dark-mode .header-pill {
+  background: rgba(28, 28, 30, 0.78);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .site-header.scrolled .header-pill {
+  background: rgba(24, 24, 26, 0.92);
+}
+
+/* Brand */
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff7a50;
+  box-shadow: 0 0 0 4px rgba(255, 122, 80, 0.18);
+  flex-shrink: 0;
 }
 
 .logo-text {
   font-family: 'Sorts Mill Goudy', serif;
-  font-size: 2.5rem;
+  font-size: 1.55rem;
   font-weight: 500;
-  color: #040404;
-  margin: 20px -140px 0;
+  letter-spacing: 0.06em;
+  color: #1c2528;
+  line-height: 1;
+  transition: color 0.3s ease;
 }
 
 body.dark-mode .logo-text {
   color: #ffb088;
 }
 
-/* ==============================
-   HEADER ACTION BUTTONS
-   ============================== */
+/* Desktop Navigation */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #3c4649;
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #1c2528;
+  background-color: rgba(255, 122, 80, 0.1);
+}
+
+.nav-link.active {
+  color: #ff7a50;
+  background-color: rgba(255, 122, 80, 0.12);
+}
+
+body.dark-mode .nav-link {
+  color: #d1d5db;
+}
+
+body.dark-mode .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 176, 136, 0.12);
+}
+
+body.dark-mode .nav-link.active {
+  color: #ffb088;
+  background-color: rgba(255, 176, 136, 0.15);
+}
+
+/* Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  margin: 30px -120px 0;
-  padding: 0.5rem 1rem;
+  gap: 0.5rem;
 }
 
-.header-actions button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #1f2937;
-  font-size: 1.4rem;
-  display: flex;
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background-color: #1c2528;
+  color: #faf8f2;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-cta:hover {
+  background-color: #ff7a50;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 122, 80, 0.28);
+}
+
+.header-cta .cta-icon {
+  font-size: 0.72rem;
+}
+
+body.dark-mode .header-cta {
+  background-color: #ff7a50;
+  color: #ffffff;
+}
+
+body.dark-mode .header-cta:hover {
+  background-color: #ff916d;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 37, 40, 0.1);
+  background: rgba(255, 255, 255, 0.65);
+  color: #1c2528;
+  font-size: 1rem;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.3s ease;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
-.header-actions button:hover {
+.icon-btn:hover {
   color: #ff7a50;
+  border-color: rgba(255, 122, 80, 0.4);
+  transform: translateY(-1px);
 }
 
-body.dark-mode .header-actions button {
+body.dark-mode .icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
   color: #f5f5f5;
 }
 
+body.dark-mode .icon-btn:hover {
+  color: #ffb088;
+  border-color: rgba(255, 176, 136, 0.45);
+}
+
+.menu-toggle {
+  display: none;
+}
+
 /* ==============================
-   SIDEBAR MENU
+   MOBILE SLIDE-OVER DRAWER
    ============================== */
-.sidebar {
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 22, 24, 0.45);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1090;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
   position: fixed;
   top: 0;
-  left: -260px; /* hidden by default */
-  width: 250px;
+  right: -320px;
+  width: min(300px, 84vw);
   height: 100%;
-  background-color: #333;
-  color: white;
-  padding-top: 80px;
-  transition: left 0.4s ease;
-  z-index: 999;
+  background: #fffaf6;
+  color: #1c2528;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1100;
 }
 
-.sidebar.open {
-  left: 0;
+.mobile-drawer.open {
+  right: 0;
 }
 
-body.dark-mode .sidebar {
-  background-color: #1e1e1e;
+body.dark-mode .mobile-drawer {
+  background: #1a1a1c;
+  color: #f5f5f5;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.menu {
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(28, 37, 40, 0.08);
+}
+
+body.dark-mode .drawer-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.drawer-menu {
   list-style: none;
-  padding: 0 20px;
+  padding: 1.5rem 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 0.5rem;
+  flex: 1;
 }
 
-.menu li a {
+.drawer-menu li a {
   display: block;
-  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  color: #3c4649;
   text-decoration: none;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 500;
-  padding: 10px 0;
-  transition: color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.menu li a:hover {
+.drawer-menu li a:hover,
+.drawer-menu li a.active {
+  background-color: rgba(255, 122, 80, 0.12);
   color: #ff7a50;
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
-body.dark-mode .menu li a {
-  color: #f5f5f5;
+body.dark-mode .drawer-menu li a {
+  color: #e5e7eb;
 }
 
-/* ==============================
-   DARK MODE STATES
-   ============================== */
-body.dark-mode .site-header {
-  background-color: #1e1e1e;
+body.dark-mode .drawer-menu li a:hover,
+body.dark-mode .drawer-menu li a.active {
+  color: #ffb088;
 }
 
-body.dark-mode .header-actions button:hover {
-  color: #ff7a50;
+.drawer-footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(28, 37, 40, 0.08);
+}
+
+body.dark-mode .drawer-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.drawer-resume-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  background-color: #ff7a50;
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.25s ease;
+}
+
+.drawer-resume-btn:hover {
+  background-color: #e9653c;
 }
 
 /* ==============================
    RESPONSIVE STYLES
    ============================== */
-
-/* Tablet (≤1024px) */
-@media (max-width: 1024px) {
-  .site-header {
-    padding: 0.8rem 1.5rem;
+@media (max-width: 860px) {
+  .desktop-nav,
+  .header-cta {
+    display: none;
   }
 
-  .logo-text {
-    font-size: 2.2rem;
-    margin: 20px 0;
-  }
-
-  .header-actions {
-    margin: 20px 0;
-    gap: 1.2rem;
-  }
-
-  .header-actions button {
-    font-size: 1.2rem;
-  }
-
-  .sidebar {
-    width: 230px;
-  }
-
-  .menu li a {
-    font-size: 1rem;
+  .menu-toggle {
+    display: inline-flex;
   }
 }
 
-/* Mobile (≤768px) */
-@media (max-width: 768px) {
-  .site-header {
-    padding: 0.6rem 1rem;
-  }
-
-  .header-inner {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .logo-text {
-    font-size: 2rem;
-    margin: 0;
-  }
-
-  .header-actions {
-    margin: 0;
-    gap: 1rem;
-  }
-
-  /* Sidebar slides from left */
-  .sidebar {
-    width: 70%;
-    max-width: 280px;
-    left: -100%;
-  }
-
-  .sidebar.open {
-    left: 0;
-  }
-
-  .menu li a {
-    font-size: 1rem;
-    padding: 12px 0;
-  }
-}
-
-/* Small phones (≤480px) */
 @media (max-width: 480px) {
+  .site-header {
+    padding: 0.75rem 0.9rem 0;
+  }
+
+  .header-pill {
+    padding: 0.45rem 0.6rem 0.45rem 1rem;
+  }
+
   .logo-text {
-    font-size: 1.6rem;
-  }
-
-  .header-actions {
-    gap: 0.8rem;
-  }
-
-  .header-actions button {
-    font-size: 1.1rem;
-  }
-
-  .sidebar {
-    width: 80%;
-    max-width: 240px;
-  }
-
-  .menu li a {
-    font-size: 0.95rem;
-    padding: 10px 0;
+    font-size: 1.35rem;
   }
 }
